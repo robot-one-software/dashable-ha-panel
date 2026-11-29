@@ -1,3 +1,47 @@
+# 0.12.1
+
+- **Fix: readouts on a foggy sky are readable again.** 0.12.0's notes named this
+  as that release's one rough edge — readouts on a `foggy` sky measuring as low
+  as 2.7:1 against their background. The fog was two blurred bands drawn over
+  the readouts that the widget's contrast model knew nothing about, so the 4.5:1
+  the model asserts for every other condition was never a claim about `foggy` at
+  all. The fog is now a layer of the sky the model composites; its alpha is
+  derived from a sweep instead of hand-set, and is a per-phase ceiling applied
+  at every point, so the bound holds whatever the band geometry does; and the
+  authored foggy sky is 10% darker to pay for it, which also puts it where it
+  belongs in the overcast family instead of being the brightest sky in it.
+  Measured: 2.69:1 under one band and 2.19:1 where two bands met, now 4.6:1 and
+  better across dawn, day and dusk, and in a real browser the second tier on a
+  foggy day goes 3.16:1 to 5.10:1, clearing 4.5:1 for the first time. A foggy
+  night was never the defect (5.96:1) and keeps the look it had.
+
+- **Custom sky colours render the way the editor measures them.** If you set
+  your own colour for a condition's sky in Dashable, the panel now derives the
+  text colour from that sky instead of using the palette's fixed one, so a pale
+  custom sky no longer draws near-white text on near-white: a pale `#fff6c2`
+  sunny sky measured 1.07:1 and now measures 7.02:1. Rain and snow also take
+  their stroke and fill per kind, so a sleety sky can colour each. The pickers
+  themselves live in the Dashable editor, not in the panel — what is new here is
+  the rendering.
+
+- Built from viewer tag `v0.12.1`, app commit `4b8a7684`. **Drift declaration:**
+  ten files in the published closure changed since `v0.12.0`'s app commit
+  `cfa68df1`, and nothing unrelated rode along. Nine are this widget — eight of
+  its own modules plus one new one, the text-colour derivation. The tenth is
+  `viewer/tsconfig.json`, which is build configuration and contributes no bytes:
+  it enables `allowImportingTsExtensions`, without which the public source
+  repository could not typecheck the new modules. No dependency changed. The
+  bundle grew 8,151 bytes, from 2,404,987 to 2,413,138.
+
+- **The rough edge to know about in this one.** In a real browser the
+  *temperature* readout can still fall under the 3:1 bar for large text when a
+  cloud, a rain streak or a snowflake passes behind it by day; the worst
+  sampled point is 1.64:1 on a dusk storm. Thirteen of 26 sampled points now
+  clear their bar, against nine in 0.12.0, and no point that cleared in 0.12.0
+  fails here. The cause is the same as the fog's was — the particle layers are
+  not in the contrast model either — and a fix for that is being worked on and
+  is not in this bundle.
+
 # 0.12.0
 
 - **New widget: Animated Weather.** The sky *is* the weather — a colour set for

@@ -1,8 +1,8 @@
 {
   "repository": "robot-one-software/dashable-viewer",
-  "tag": "v0.12.0",
-  "commit": "8fd1510aa7387ad4d51f2be582df9c81207c1dab",
-  "app_commit": "cfa68df1393d6fe1cd8557711aff7b48af9adde8",
-  "sha256": "8d4c7d895aeb4842d7bb9a0af7016f53044bd2a0b1fbdb6b17de585e11824e11",
-  "bytes": 2404987
+  "tag": "v0.12.1",
+  "commit": "c0ffd3f966359e936028fa3c538b36ddcdb8c1a4",
+  "app_commit": "4b8a7684e628d0b8cfda70106ede021163f687db",
+  "sha256": "041c76f8166878dd51a3d10cba01bf2bbfd63d97316eab57b46ac3ebbeeb55cd",
+  "bytes": 2413138
 }

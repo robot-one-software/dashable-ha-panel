@@ -70,10 +70,27 @@ that cannot name its source commit cannot tell the difference. (POT-2782.)
    Type-only modules are in that list but contribute no bytes; a change to one
    is a change to what the code means, not to what it does.
 
+   **That intersection is a lower bound, not the answer.** The file list it
+   matches against is the *previous* export, so it structurally cannot contain
+   a file the import walk has only just started reaching — a module added since
+   the last release is silently dropped from the result. Shipping 0.12.1 is
+   where this was found: the intersection returned eight files and omitted
+   `src/lib/animatedWeather/readability.ts`, which was both new and the most
+   important file in the release. Run the export and read the file count it
+   prints (163 to 164 is what caught it), or diff against the file list the
+   fresh export produces rather than the one already committed.
+
+   And do not compare an app-side `npm run build:viewer` against a shipped
+   bundle to state a size delta: the two builds differ by tens of kilobytes for
+   reasons that have nothing to do with the release (a pruned dependency tree,
+   a smaller Tailwind content scan). The number for the table and the CHANGELOG
+   is the one `update-bundle.sh` reports from the verified artefact.
+
 ## Shipped bundles
 
 | Panel release | Viewer tag | App commit | Bundle bytes | sha256 (first 16) |
 |---|---|---|---|---|
+| 0.12.1 | `v0.12.1` | `4b8a7684` (`master`, 28 Nov 2026) | 2,413,138 | `041c76f8166878dd` |
 | 0.12.0 | `v0.12.0` | `cfa68df1` (`master`, 27 Nov 2026) | 2,404,987 | `8d4c7d895aeb4842` |
 | 0.11.1 | `v0.11.1` | `27c8e667` (`master`, 18 Nov 2026) | 2,332,308 | `e64ace1741ee9ddc` |
 | 0.11.0 | `v0.11.0` | `8eeb4bba` (`master`, 16 Nov 2026) | 2,331,336 | `74d3863f8abfb2ff` |
