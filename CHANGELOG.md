@@ -1,3 +1,17 @@
+# 0.13.2
+
+- **Fix: Scene Lighting on the Image widget now works.** It used the picture
+  as a CSS mask, and browsers refuse a cross-origin image there, so for
+  pictures served by Home Assistant or cloud storage the lighting never
+  rendered. The tint and key light are now an SVG filter on the picture's
+  own pixels: any origin, chroma-keyed frames and video, with the
+  transparent surround left alone.
+- **New: Edge Fade on the Visual Box.** The box, its effects and its Scene
+  Lighting dissolve into the dashboard instead of ending at a hard edge: one
+  direction, radial with a movable centre, or each chosen edge. "Reach
+  beyond the box" lets the fade run out past the widget's bounds so nothing
+  square is left.
+
 # 0.13.1
 
 - **New: time values on Gauge, Linear Gauge and Radial Progress.** Under
