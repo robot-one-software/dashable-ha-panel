@@ -1,3 +1,24 @@
+# 0.13.1
+
+- **New: time values on Gauge, Linear Gauge and Radial Progress.** Under
+  Data Source, "Interpret value as" reads the value as a length of time
+  (`00:20:20`, a timer's `0:20:20`, `1200 s`, `15 min`) shown in a unit of
+  your choice, or as the live time since or until a moment: a timer's
+  `finishes_at`, an `input_datetime`, or the entity's last change.
+- **New: a Time transform on Entity Value.** A duration, or the time since
+  or until a moment, as compact text (`1h 20m`) or as a number in one unit.
+- **Countdown rewritten.** Count to a fixed moment, to or from a moment an
+  entity reports (plus an offset), from a remaining time the entity already
+  reports, or from a triggering action; only while the entity's state
+  matches; shown as units, a clock or compact text. Existing countdowns keep
+  their appearance and settings.
+- **Fix: "State change only" auto-hide.** The panel dropped `last_changed`,
+  so the 0.13.0 trigger behaved as "Any update". It now restarts only on a
+  change of the state value.
+
+Panel bundle `v0.13.1` from the dashable-viewer repository, built from app
+commit `19552b1a` (see BUILD_PROVENANCE.md).
+
 # 0.13.0
 
 - **New: the Light Source widget.** A glow that follows a light entity: its

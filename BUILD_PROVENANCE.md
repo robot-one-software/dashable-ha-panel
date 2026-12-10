@@ -90,6 +90,7 @@ that cannot name its source commit cannot tell the difference. (POT-2782.)
 
 | Panel release | Viewer tag | App commit | Bundle bytes | sha256 (first 16) |
 |---|---|---|---|---|
+| 0.13.1 | `v0.13.1` | `19552b1a` (`master`, 10 Dec 2026) | 2,444,976 | `e6bfa6818999aa37` |
 | 0.13.0 | `v0.13.0` | `c5055bad` (`master`, 10 Dec 2026) | 2,438,855 | `128481a6e6e374af` |
 | 0.12.1 | `v0.12.1` | `4b8a7684` (`master`, 28 Nov 2026) | 2,413,138 | `041c76f8166878dd` |
 | 0.12.0 | `v0.12.0` | `cfa68df1` (`master`, 27 Nov 2026) | 2,404,987 | `8d4c7d895aeb4842` |
