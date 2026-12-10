@@ -1,3 +1,23 @@
+# 0.13.0
+
+- **New: the Light Source widget.** A glow that follows a light entity: its
+  colour and brightness come from the light, it spills onto neighbouring
+  widgets, reflections land on the floor beneath it, and when the light turns
+  off it fades out in the last colour it showed rather than snapping to grey.
+- **New: Scene Lighting.** An ambient light for dashboard backgrounds and
+  Visual Boxes.
+- **New: Text flow on Entity Value and Label.** Keep text on one line or let
+  it wrap, and choose what happens when it does not fit: clip, ellipsis,
+  bounce or marquee, at a speed and pause you set. Nothing moves while the
+  text fits, and dashboards that set none of this render exactly as before.
+  Built for notifications of unknown length in a fixed-size tile.
+- **New: auto-hide on Groups.** A group can watch an entity, or one attribute
+  of it, appear whenever that changes and hide itself after a quiet period.
+
+- Built from viewer tag `v0.13.0`, app commit `c5055bad`. Every app commit
+  since the 0.12.1 export (`4b8a7684`) is one of the features above or its
+  follow-up fixes; no unrelated change rode along.
+
 # 0.12.1
 
 - **Fix: readouts on a foggy sky are readable again.** 0.12.0's notes named this
