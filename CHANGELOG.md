@@ -1,3 +1,27 @@
+# 0.14.0
+
+- **New: one conditional styling engine.** Rules can hold several clauses
+  combined with all or any, each negatable, and a case rule applies exactly
+  one branch. A clause can watch an entity's state, an attribute, its last
+  changed or last updated time, or the clock (date-time, time of day,
+  weekday, date, or a date in any year). New operators: between, in, within.
+  Values may be typed, a date-time, relative to now ("now-10m",
+  "start_of_week"), or another entity. Time-sensitive rules re-evaluate on
+  their own at the moment they can flip.
+- **Fix: conditions on every widget type.** Gauge, Radial Progress,
+  Thermostat, Power Button, the clocks and the other widgets whose component
+  never read their rules now honour hide and show and the position, size,
+  opacity, background, border and animation overrides.
+- **Fix: scene lighting overrides turn lighting on** even when the widget's
+  own scene lighting is off, and "Replace all settings" carries a complete
+  scene lighting config per condition.
+- **New: Screen / TV light type on the Light Source**, with a lit face, a
+  halo from all four edges, a TV flicker preset, a flicker Amount slider and
+  two-colour Scene changes. A bound media player counts as lit while
+  playing, paused or idle.
+- **New: Last changed and Last updated in every value source**, so a widget
+  can show how long since a door opened or motion was seen.
+
 # 0.13.3
 
 - **New: Room lights in Scene Lighting.** With any source other than Light
