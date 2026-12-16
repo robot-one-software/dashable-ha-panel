@@ -1,3 +1,14 @@
+# 0.16.0
+
+- **New: Curator widget.** One [ha-curator](https://github.com/robot-one-software/ha-curator)
+  feed sensor as a finished news block, with the card's five layouts (list,
+  grid, feature, rotate, headlines), sort, category filter, image position,
+  aspect and fit, breaking and rank marks, relative or absolute times, and
+  the card's status banners for a stale, paused or not-yet-refreshed feed.
+  Dashable adds separate typography for headlines, summaries, metadata and
+  the title, accent, chip and divider colours, a rotation interval with hover
+  pause and dots, and conditional styling. Works inside Groups and Flip faces.
+
 # 0.15.1
 
 - **Fix: collection images flickered.** Every Home Assistant state change
