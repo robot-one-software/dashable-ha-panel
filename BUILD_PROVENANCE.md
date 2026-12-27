@@ -10,7 +10,7 @@ pinned tag on every push and the Release workflow will not publish unless the
 rebuilt file is byte-identical to the committed one.
 
 The viewer repository is itself an export: a script in the Dashable app
-repository (`billwhyte/HADashboard`, private) walks every import from the
+repository (private) walks every import from the
 viewer entry and copies exactly those files, with their paths unchanged, so
 the same Vite config builds them there. Its `SOURCE.json` records the app
 commit each export came from.
